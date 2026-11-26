@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Join the Club | Broadcast Brewing</title>
+  <meta name="description" content="Compare Backstage Access, All Access, and Founder memberships at Broadcast Brewing’s Berry Hill taproom.">
+  <meta property="og:title" content="Join the Club at Broadcast Brewing">
+  <meta property="og:description" content="Compare membership prices and perks at Broadcast Brewing.">
+  <meta property="og:image" content="https://broadcastbrew.com/assets/patio-night.jpeg">
+  <link rel="icon" href="assets/favicon.png">
+  <script>
+    (function () {
+      var confirmed = false;
+      try {
+        confirmed = localStorage.getItem('broadcastAgeConfirmed') === 'yes';
+      } catch (storageBlocked) {
+        confirmed = false;
+      }
+      if (!confirmed) document.documentElement.classList.add('needs-age-check');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="club.css?v=3">
+</head>
+<body class="club-page">
+
+  <section class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-question">
+    <img class="age-gate-tower" src="assets/tower-on-air.svg" alt="" width="400" height="440">
+    <div class="age-gate-ask">
+      <div class="logo-cream" role="img" aria-label="Broadcast Brewing"></div>
+      <p class="age-question" id="age-question">Are you 21 or older?</p>
+      <div class="age-answers">
+        <button type="button" class="button button-lit" id="age-yes">Yes, I'm 21 or older</button>
+        <button type="button" class="button button-outline-cream" id="age-no">No, not yet</button>
+      </div>
+      <p class="age-turned-away" id="age-turned-away" hidden>This site is for people 21 and up. Come see us when you are.</p>
+    </div>
+  </section>
+
+  <header class="site-header is-solid">
+    <a class="site-logo" href="index.html" aria-label="Broadcast Brewing"><span class="site-logo-mark" aria-hidden="true"></span></a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu">
+      <span class="visually-hidden">Menu</span>
+      <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" aria-label="Main" hidden>
+      <ul>
+        <li><a href="index.html#on-tap">What's on Tap</a></li>
+        <li><a href="index.html#happening">What's happening</a></li>
+        <li><a href="club.html" aria-current="page">Join the Club</a></li>
+        <li><a href="#follow">Follow Broadcast</a></li>
+        <li><a href="#updates">Sign up for updates</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Broadcast+Brewing%2C+2605+Grissom+Drive+Suite+B%2C+Nashville%2C+TN+37204" target="_blank" rel="noopener">Get Directions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="club">
+    <h1>Join the Club</h1>
+    <div class="club-passes">
+      <article class="club-pass">
+        <button class="club-pass-front" type="button" aria-controls="backstage-details" aria-label="Backstage Access, $75 per year. Flip for details" hidden>
+          <img src="assets/backstage-access.webp" alt="" width="1122" height="1402">
+        </button>
+        <div class="club-pass-back" id="backstage-details">
+          <h2>Backstage Access</h2>
+          <p class="club-price">$75 <span>for 12 months</span></p>
+          <p>Renews at $75 per year</p>
+          <ul>
+            <li>20 oz pours for the pint price on eligible house beers</li>
+            <li>$1 off the rotating Guest Tap Spotlight</li>
+            <li>10% off merchandise</li>
+            <li>Member deals and surprise offers</li>
+            <li>Member pricing on monthly Soundcheck guest-beer flights</li>
+            <li>Admission to the annual After Party</li>
+            <li>Backstage NFC membership card</li>
+          </ul>
+          <div class="club-pass-controls">
+            <a class="button button-solid" href="tel:+16152000020" aria-label="Call to join Backstage Access">Call to join</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="club-pass club-pass-all">
+        <button class="club-pass-front" type="button" aria-controls="all-details" aria-label="All Access, $200 per year. Flip for details" hidden>
+          <img src="assets/all-access.webp" alt="" width="1122" height="1402">
+        </button>
+        <div class="club-pass-back" id="all-details">
+          <h2>All Access</h2>
+          <p class="club-price">$200 <span>per year</span></p>
+          <p>Renews at $200 per year</p>
+          <p class="club-tier-includes">Includes Backstage Access benefits, plus:</p>
+          <ul>
+            <li>15% off merchandise in place of the 10% discount</li>
+            <li>Four quarterly Off-Air tastings, with pours included</li>
+            <li>Member pricing on a Soundcheck flight for one guest per quarter</li>
+            <li>Custom All Access shirt</li>
+            <li>All Access NFC card and lanyard</li>
+          </ul>
+          <div class="club-pass-controls">
+            <a class="button button-solid" href="tel:+16152000020" aria-label="Call to join All Access">Call to join</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="club-pass club-pass-founder">
+        <button class="club-pass-front" type="button" aria-controls="founder-details" aria-label="Founder, $300 first year, then $200 per year. Flip for details" hidden>
+          <img src="assets/founder.webp" alt="" width="1122" height="1402">
+        </button>
+        <div class="club-pass-back" id="founder-details">
+          <h2>Founder</h2>
+          <p class="club-price">$300 <span>first year</span></p>
+          <p>$200 per year after the first year</p>
+          <p class="club-tier-includes">Includes All Access benefits, plus:</p>
+          <ul>
+            <li>Personalized, numbered Founder NFC card and lanyard</li>
+            <li>Founders edition of the included shirt in the first year</li>
+            <li>Priority reservations for Off-Air tastings</li>
+            <li>Limited membership available during the launch year</li>
+          </ul>
+          <div class="club-pass-controls">
+            <a class="button button-solid" href="tel:+16152000020" aria-label="Call to join as a Founder">Call to join</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="club-disclaimers">
+      <p>Flip Cards for details</p>
+      <details class="club-terms">
+        <summary>Membership terms</summary>
+        <p>The 20 oz upgrade applies to eligible house beers. Guest beers and house releases normally served in smaller glasses are excluded. The 20 oz glass stays at Broadcast.</p>
+        <p>Monthly Soundcheck flights are sold separately. All Access and Founder members can bring one guest per quarter at the member flight price, and the member must be present. The four Off-Air tastings are for members unless Broadcast says otherwise. Reservations and capacity limits apply.</p>
+        <p>After Party admission requires an active membership on the event date. Ask the Broadcast team about dates, flight prices, shirt details, and reservation terms.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-visit">
+      <span class="footer-mark-wrap" aria-hidden="true"><img src="assets/mark-blue.png" alt="" width="595" height="574" class="footer-mark"></span>
+      <address>
+        <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Broadcast+Brewing%2C+2605+Grissom+Drive+Suite+B%2C+Nashville%2C+TN+37204" target="_blank" rel="noopener">2605 Grissom Drive, Suite B<br>Nashville, TN 37204</a><br>
+        Call or text <a href="tel:+16152000020">615-200-0020</a>
+      </address>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <h2>Around the site</h2>
+      <ul>
+        <li><a href="index.html#on-tap">What's on Tap</a></li>
+        <li><a href="index.html#happening">What's happening</a></li>
+        <li><a href="calendar.html">Full calendar</a></li>
+        <li><a href="club.html" aria-current="page">Join the Club</a></li>
+      </ul>
+    </nav>
+    <div class="footer-social" id="follow">
+      <h2>Follow along</h2>
+      <ul class="social-icons">
+        <li><a href="https://www.instagram.com/broadcastbrew" aria-label="Broadcast Brewing on Instagram"><img src="assets/icon-instagram.svg" alt="" width="24" height="24"></a></li>
+        <li><a href="https://www.facebook.com/broadcastbrew/" aria-label="Broadcast Brewing on Facebook"><img src="assets/icon-facebook.svg" alt="" width="24" height="24"></a></li>
+        <li><a href="https://twitter.com/broadcastbrew" aria-label="Broadcast Brewing on X"><img src="assets/icon-x.svg" alt="" width="24" height="24"></a></li>
+      </ul>
+    </div>
+    <form class="footer-signup" id="updates" data-signup-form novalidate>
+      <h2>Get the taproom email</h2>
+      <label for="signup-email">Email address</label>
+      <div class="signup-row">
+        <input type="email" id="signup-email" name="email" autocomplete="email" required>
+        <button type="submit" class="button button-solid">Add me to the list</button>
+      </div>
+      <p class="signup-status" id="signup-status" role="status"></p>
+    </form>
+    <p class="footer-legal">© 2026 Broadcast Brewing. You must be 21 or older to drink here.</p>
+  </footer>
+
+  <script src="site.js?v=7" defer></script>
+  <script src="club.js?v=2" defer></script>
+</body>
+</html>

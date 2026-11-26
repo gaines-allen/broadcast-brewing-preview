@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Calendar | Broadcast Brewing</title>
+  <meta name="description" content="The full Broadcast Brewing event calendar for the Berry Hill taproom in Nashville.">
+  <link rel="icon" href="assets/favicon.png">
+  <script>
+    (function () {
+      var confirmed = false;
+      try { confirmed = localStorage.getItem('broadcastAgeConfirmed') === 'yes'; } catch (storageBlocked) { confirmed = false; }
+      if (!confirmed) document.documentElement.classList.add('needs-age-check');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=29">
+</head>
+<body>
+  <section class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-question">
+    <img class="age-gate-tower" src="assets/tower-on-air.svg?v=2" alt="" width="400" height="440">
+    <div class="age-gate-ask">
+      <div class="logo-cream" role="img" aria-label="Broadcast Brewing"></div>
+      <p class="age-question" id="age-question">Are you 21 or older?</p>
+      <div class="age-answers">
+        <button type="button" class="button button-lit" id="age-yes">Yes, I'm 21 or older</button>
+        <button type="button" class="button button-outline-cream" id="age-no">No, not yet</button>
+      </div>
+      <p class="age-turned-away" id="age-turned-away" hidden>This site is for people 21 and up. Come see us when you are.</p>
+    </div>
+  </section>
+
+  <header class="site-header is-solid">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu">
+      <span class="visually-hidden">Menu</span>
+      <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <a class="site-logo" href="index.html" aria-label="Broadcast Brewing"><span class="site-logo-mark" aria-hidden="true"></span></a>
+    <a class="header-club" href="club.html">Join the Club</a>
+    <nav class="site-menu" id="site-menu" aria-label="Main" hidden>
+      <ul>
+        <li><a href="index.html#on-tap">What's on Tap</a></li>
+        <li><a href="index.html#happening">What's happening</a></li>
+        <li><a href="#follow">Follow Broadcast</a></li>
+        <li><a href="#updates">Sign up for updates</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Broadcast+Brewing%2C+2605+Grissom+Drive+Suite+B%2C+Nashville%2C+TN+37204" target="_blank" rel="noopener">Get Directions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="calendar-page">
+    <div class="calendar-page-head">
+      <div>
+        <h1>Full calendar</h1>
+        <p class="calendar-sync-status" role="status">Checking the calendar…</p>
+      </div>
+      <div class="calendar-page-nav" aria-label="Choose a month">
+        <button class="button button-outline" type="button" id="calendar-previous" aria-label="Previous month">←</button>
+        <button class="button button-outline" type="button" id="calendar-next" aria-label="Next month">→</button>
+      </div>
+    </div>
+    <section class="calendar" aria-labelledby="full-calendar-month">
+      <h2 class="calendar-month" id="full-calendar-month">This month</h2>
+      <ol class="calendar-weekdays" aria-hidden="true">
+        <li>Sun</li><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li>
+      </ol>
+      <ol class="calendar-days" id="full-calendar-days"></ol>
+      <p class="calendar-empty" id="full-calendar-empty" hidden>No events are scheduled this month.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-visit">
+      <span class="footer-mark-wrap" aria-hidden="true"><img src="assets/mark-blue.png" alt="" width="595" height="574" class="footer-mark"></span>
+      <address><a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Broadcast+Brewing%2C+2605+Grissom+Drive+Suite+B%2C+Nashville%2C+TN+37204" target="_blank" rel="noopener">2605 Grissom Drive, Suite B<br>Nashville, TN 37204</a><br>Call or text <a href="tel:+16152000020">615-200-0020</a></address>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <h2>Around the site</h2>
+      <ul>
+        <li><a href="index.html#on-tap">What's on Tap</a></li>
+        <li><a href="index.html#happening">What's happening</a></li>
+        <li><a href="calendar.html" aria-current="page">Full calendar</a></li>
+        <li><a href="club.html">Join the Club</a></li>
+      </ul>
+    </nav>
+    <div class="footer-social" id="follow">
+      <h2>Follow along</h2>
+      <ul class="social-icons">
+        <li><a href="https://www.instagram.com/broadcastbrew" aria-label="Broadcast Brewing on Instagram"><img src="assets/icon-instagram.svg" alt="" width="24" height="24"></a></li>
+        <li><a href="https://www.facebook.com/broadcastbrew/" aria-label="Broadcast Brewing on Facebook"><img src="assets/icon-facebook.svg" alt="" width="24" height="24"></a></li>
+        <li><a href="https://twitter.com/broadcastbrew" aria-label="Broadcast Brewing on X"><img src="assets/icon-x.svg" alt="" width="24" height="24"></a></li>
+      </ul>
+    </div>
+    <form class="footer-signup" id="updates" data-signup-form novalidate>
+      <h2>Get the taproom email</h2>
+      <label for="signup-email">Email address</label>
+      <div class="signup-row">
+        <input type="email" id="signup-email" name="email" autocomplete="email" required>
+        <button type="submit" class="button button-solid">Add me to the list</button>
+      </div>
+      <p class="signup-status" id="signup-status" role="status"></p>
+    </form>
+    <p class="footer-legal">© 2026 Broadcast Brewing. You must be 21 or older to drink here.</p>
+  </footer>
+
+  <script src="site.js?v=7" defer></script>
+  <script src="calendar-config.js?v=1" defer></script>
+  <script src="calendar.js?v=1" defer></script>
+</body>
+</html>

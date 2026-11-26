@@ -1,0 +1,135 @@
+.club-page {
+  min-block-size: 100svh;
+}
+
+.club-page > .site-header {
+  width: 100%;
+}
+
+.club-page .club {
+  max-width: none;
+  margin: 0;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--page-gutter) clamp(2.5rem, 5vw, 4rem);
+}
+
+.club h1 { text-align: center; }
+
+.club-passes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin-block: clamp(1.5rem, 4vw, 3rem) 0;
+}
+
+.club-pass {
+  --pass-accent: #963b30;
+  container-type: inline-size;
+}
+
+.club-pass-all {
+  --pass-accent: var(--color-lit);
+}
+
+.club-pass-founder { --pass-accent: var(--color-signal-deep); }
+
+.club-pass [hidden] { display: none; }
+
+.club-pass-front {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--color-signal-deep);
+  color: var(--color-paper);
+  cursor: pointer;
+  font: inherit;
+}
+
+.club-pass-front img { width: 100%; }
+
+.club-pass-back {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100cqw * 1402 / 1122);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-signal);
+  border-top: 0.5rem solid var(--pass-accent);
+  background: var(--color-paper-shade);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.club-pass-back h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+
+.club-price {
+  margin-block: 0.65rem 0.125rem;
+  font: 700 2rem/1.1 var(--font-display);
+}
+
+.club-price span { font: 600 1rem/1.3 var(--font-body); }
+
+.club-tier-includes { margin-top: 0.9rem; font-weight: 600; }
+
+.club-pass-back ul {
+  margin-block: 0.9rem 1.1rem;
+  padding: 0.85rem 0 0 1.15em;
+  border-top: 1px solid rgb(31 65 77 / 0.26);
+  list-style: disc;
+}
+
+.club-pass-back li + li { margin-top: 0.3rem; }
+
+.club-pass-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.club-pass-controls .button { padding-inline: 0.75rem; }
+
+.club-pass-back.is-flippable { cursor: pointer; }
+
+.club-flip-back {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.club-disclaimers {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.club-terms { width: fit-content; max-width: 100%; margin-inline: auto; }
+
+.club-terms summary {
+  width: fit-content;
+  margin-inline: auto;
+  padding-block: 0.4rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.club-terms p {
+  max-width: 68ch;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  text-align: start;
+}
+
+@media (max-width: 900px) {
+  .club-passes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .club-passes { grid-template-columns: minmax(0, 1fr); }
+}

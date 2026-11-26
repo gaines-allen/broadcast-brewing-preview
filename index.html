@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Broadcast Brewing | Berry Hill brewery and taproom</title>
+  <meta name="description" content="Broadcast Brewing pours its own beer and guest taps in Berry Hill, Nashville. Dog-friendly patio, pizza, open Tuesday through Sunday.">
+  <meta property="og:title" content="Broadcast Brewing">
+  <meta property="og:description" content="House beers, guest taps and a dog-friendly patio in Berry Hill, Nashville.">
+  <meta property="og:image" content="https://broadcastbrew.com/assets/patio-night.jpeg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.png">
+  <script>
+    (function () {
+      var confirmed = false;
+      try {
+        confirmed = localStorage.getItem('broadcastAgeConfirmed') === 'yes';
+      } catch (storageBlocked) {
+        confirmed = false;
+      }
+      if (!confirmed) document.documentElement.classList.add('needs-age-check');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=29">
+</head>
+<body>
+
+  <section class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-question">
+    <img class="age-gate-tower" src="assets/tower-on-air.svg?v=2" alt="" width="400" height="440">
+    <div class="age-gate-ask">
+      <p class="age-question" id="age-question">Are you 21 or older?</p>
+      <div class="age-answers">
+        <button type="button" class="button button-lit" id="age-yes">Yes, I'm 21 or older</button>
+        <button type="button" class="button button-outline-cream" id="age-no">No, not yet</button>
+      </div>
+      <p class="age-turned-away" id="age-turned-away" hidden>This site is for people 21 and up. Come see us when you are.</p>
+    </div>
+  </section>
+
+  <header class="site-header">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu">
+      <span class="visually-hidden">Menu</span>
+      <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <a class="site-logo" href="#top" aria-label="Broadcast Brewing">
+      <span class="site-logo-mark" aria-hidden="true"></span>
+    </a>
+    <a class="header-club" href="club.html">Join the Club</a>
+    <nav class="site-menu" id="site-menu" aria-label="Main" hidden>
+      <ul>
+        <li><a href="#on-tap">What's on Tap</a></li>
+        <li><a href="#happening">What's happening</a></li>
+        <li><a href="#follow">Follow Broadcast</a></li>
+        <li><a href="#updates">Sign up for updates</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Broadcast+Brewing%2C+2605+Grissom+Drive+Suite+B%2C+Nashville%2C+TN+37204" target="_blank" rel="noopener">Get Directions</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero" id="hero" aria-label="A lively night on the Broadcast Brewing patio">
+      <div class="hero-photo">
+        <img src="assets/hero-patio.jpg" width="5712" height="4284" alt="A full patio of friends gathering under the lights at Broadcast Brewing" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="on-tap" id="on-tap">
+      <div class="tap-board">
+        <header class="tap-board-head">
+          <h2>What's on Tap</h2>
+          <p class="tap-sync-status" id="tap-sync-status" role="status">Updating from the taproom…</p>
+        </header>
+
+        <div class="tap-draft" data-live-draft>
+          <h3>On Draft</h3>
+          <ul>
+            <li class="is-broadcast-beer">
+              <span class="tap-name-line"><img class="tap-broadcast-mark" src="assets/mark-blue.png" width="28" height="27" alt="Broadcast Brewing beer"><span class="tap-name">Common Channel</span></span>
+              <span class="tap-abv">5.7% ABV</span>
+              <span class="tap-style">Kentucky Common Ale</span>
+            </li>
+            <li class="is-broadcast-beer">
+              <span class="tap-name-line"><img class="tap-broadcast-mark" src="assets/mark-blue.png" width="28" height="27" alt="Broadcast Brewing beer"><span class="tap-name">Speculoos Shortwave</span></span>
+              <span class="tap-abv">6.6% ABV</span>
+              <span class="tap-style">Biscoff Cookie Ale</span>
+            </li>
+            <li class="is-broadcast-beer">
+              <span class="tap-name-line"><img class="tap-broadcast-mark" src="assets/mark-blue.png" width="28" height="27" alt="Broadcast Brewing beer"><span class="tap-name">Arcane Frequency: Last Station</span></span>
+              <span class="tap-abv">10% ABV</span>
+              <span class="tap-style">Belgian Tripel, barrel aged</span>
+            </li>
+            <li><span class="tap-name">Secret Secret — Wayfinder</span><span class="tap-abv">5.2% ABV</span><span class="tap-style">Czech Dark Lager</span></li>
+            <li><span class="tap-name">Blue Comet — Widowmaker</span><span class="tap-abv">7.1% ABV</span><span class="tap-style">Hazy IPA</span><span class="tap-maker">Widowmaker, Braintree, MA</span></li>
+            <li><span class="tap-name">Vitis Lenoir</span><span class="tap-abv">5.5% ABV</span><span class="tap-style">Grape ale</span><span class="tap-maker">Barrique Brewing</span></li>
+            <li><span class="tap-name">Dunkel</span><span class="tap-abv">5.6% ABV</span><span class="tap-style">Munich Dunkel</span><span class="tap-maker">Iron Forge Brewing</span></li>
+            <li><span class="tap-name">Slang Du Jour</span><span class="tap-abv">7% ABV</span><span class="tap-style">Peach Cobbler Sour</span><span class="tap-maker">Drekker, ND</span></li>
+            <li><span class="tap-name">Llama Lager</span><span class="tap-abv">4.5% ABV</span><span class="tap-style">Lime Lager</span><span class="tap-maker">Crazy Gnome, Nashville</span></li>
+            <li><span class="tap-name">Suspended Hazy</span><span class="tap-abv">6% ABV</span><span class="tap-style">Hazy IPA</span><span class="tap-maker">The Veil, NC</span></li>
+            <li><span class="tap-name">Black Cherry Cider</span><span class="tap-abv">7.1% ABV</span><span class="tap-style">Cider</span><span class="tap-maker">Cyanide Cider, Nashville, TN</span></li>
+            <li><span class="tap-name">Darwin's Forehead</span><span class="tap-abv">6.2% ABV</span><span class="tap-style">Salted Brown Porter</span><span class="tap-maker">Fonta Flora, NC</span></li>
+            <li><span class="tap-name">PBJ Mixtape</span><span class="tap-abv">6.5% ABV</span><span class="tap-style">Fruited Sour</span><span class="tap-maker">Xül Beer, Knoxville, TN</span></li>
+            <li><span class="tap-name">Lunch — Maine Beer Co.</span><span class="tap-abv">7% ABV</span><span class="tap-style">East Coast version of West Coast IPA</span></li>
+          </ul>
+        </div>
+
+        <div class="tap-packaged" data-live-section="Guest Bottles &amp; Cans">
+          <h3>Guest bottles and cans</h3>
+          <ul>
+            <li><span class="tap-name">Demihydra</span><span class="tap-abv">5% ABV</span><span class="tap-style">Fruited Sour</span><span class="tap-maker">Mortalis, Avon, NY</span></li>
+            <li><span class="tap-name">Double Blue Hast Mich</span><span class="tap-abv">5.25% ABV</span><span class="tap-style">Blueberry Berliner Weisse</span><span class="tap-maker">Mikerphone</span></li>
+          </ul>
+        </div>
+
+        <div class="tap-food" data-live-section="Beyond Beer">
+          <h3>Beyond beer</h3>
+          <ul>
+            <li><span class="tap-name">Pepperoni Pizza</span><span class="tap-style">12-inch</span></li>
+            <li><span class="tap-name">Cheese Pizza</span><span class="tap-style">12-inch</span></li>
+            <li><span class="tap-name">Bavarian Pretzel Roll</span><span class="tap-style">Three pretzel rolls</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="happening" id="happening">
+      <div class="happening-intro">
+        <h2>What's happening this week</h2>
+        <a class="text-link" href="calendar.html">View the full calendar →</a>
+      </div>
+      <div class="week-calendar" aria-labelledby="week-range">
+        <div class="week-calendar-head">
+          <h3 id="week-range">This week</h3>
+          <p class="calendar-sync-status" id="calendar-sync-status" role="status">Checking the calendar…</p>
+        </div>
+        <ol class="week-events" id="week-events"></ol>
+        <p class="calendar-empty" id="week-empty" hidden>No events are scheduled this week.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-visit">
+      <span class="footer-mark-wrap" aria-hidden="true"><img src="assets/mark-blue.png" alt="" width="595" height="574" class="footer-mark"></span>
+      <address>
+        <a class="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Broadcast+Brewing%2C+2605+Grissom+Drive+Suite+B%2C+Nashville%2C+TN+37204" target="_blank" rel="noopener">2605 Grissom Drive, Suite B<br>Nashville, TN 37204</a><br>
+        Call or text <a href="tel:+16152000020">615-200-0020</a>
+      </address>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer">
+      <h2>Around the site</h2>
+      <ul>
+        <li><a href="index.html#on-tap">What's on Tap</a></li>
+        <li><a href="index.html#happening">What's happening</a></li>
+        <li><a href="calendar.html">Full calendar</a></li>
+        <li><a href="club.html">Join the Club</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-social" id="follow">
+      <h2>Follow along</h2>
+      <ul class="social-icons">
+        <li><a href="https://www.instagram.com/broadcastbrew" aria-label="Broadcast Brewing on Instagram"><img src="assets/icon-instagram.svg" alt="" width="24" height="24"></a></li>
+        <li><a href="https://www.facebook.com/broadcastbrew/" aria-label="Broadcast Brewing on Facebook"><img src="assets/icon-facebook.svg" alt="" width="24" height="24"></a></li>
+        <li><a href="https://twitter.com/broadcastbrew" aria-label="Broadcast Brewing on X"><img src="assets/icon-x.svg" alt="" width="24" height="24"></a></li>
+      </ul>
+    </div>
+
+    <form class="footer-signup" id="updates" data-signup-form novalidate>
+      <h2>Get the taproom email</h2>
+      <label for="signup-email">Email address</label>
+      <div class="signup-row">
+        <input type="email" id="signup-email" name="email" autocomplete="email" required>
+        <button type="submit" class="button button-solid">Add me to the list</button>
+      </div>
+      <p class="signup-status" id="signup-status" role="status"></p>
+    </form>
+
+    <p class="footer-legal">© 2026 Broadcast Brewing. You must be 21 or older to drink here.</p>
+  </footer>
+
+  <script src="site.js?v=7" defer></script>
+  <script src="calendar-config.js?v=1" defer></script>
+  <script src="calendar.js?v=1" defer></script>
+</body>
+</html>

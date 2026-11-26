@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Radio tower with lightning bolts on both sides">
+  <style>
+    .steel { fill: none; stroke: #efebdd; stroke-linejoin: round; stroke-linecap: round; }
+    .bolt {
+      fill: #efebdd;
+      opacity: 0.16;
+      animation: signal-climb 4.2s ease-in-out infinite;
+    }
+    .lower { animation-delay: 0s; }
+    .middle { animation-delay: 0.55s; }
+    .upper { animation-delay: 1.1s; }
+    @keyframes signal-climb {
+      0%, 9% { fill: #efebdd; opacity: 0.16; }
+      14%, 64% { fill: #dfa048; opacity: 1; }
+      76%, 100% { fill: #efebdd; opacity: 0.16; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bolt { animation: none; fill: #dfa048; opacity: 1; }
+    }
+  </style>
+  <path class="steel" stroke-width="2" d="M200 40L206.3 70M200 40L193.7 70M193.7 70L212.7 100M206.3 70L187.3 100M193.7 70H206.3M187.3 100L219 130M212.7 100L181 130M187.3 100H212.7M181 130L225.3 160M219 130L174.7 160M181 130H219M174.7 160L231.7 190M225.3 160L168.3 190M174.7 160H225.3M168.3 190L238 220M231.7 190L162 220M168.3 190H231.7M162 220L231.7 250M238 220L168.3 250M162 220H238M168.3 250L225.3 280M231.7 250L174.7 280M168.3 250H231.7M174.7 280L219 310M225.3 280L181 310M174.7 280H225.3M181 310L212.7 340M219 310L187.3 340M181 310H219M187.3 340L206.3 370M212.7 340L193.7 370M187.3 340H212.7M193.7 370L200 400M206.3 370L200 400M193.7 370H206.3"/>
+  <path class="steel" stroke-width="4" d="M200 40L238 220L200 400L162 220Z"/>
+  <path class="steel" stroke-width="2.5" d="M200 40V400"/>
+  <path class="steel" stroke-width="4" d="M200 40V18"/>
+  <path class="bolt upper" transform="translate(254 146) rotate(-24)" d="M0 5 52 -9 44 0 98 -7 40 13 49 3Z"/><path class="bolt upper" transform="translate(400 0) scale(-1 1) translate(254 146) rotate(-24)" d="M0 5 52 -9 44 0 98 -7 40 13 49 3Z"/>
+  <path class="bolt middle" transform="translate(262 220)" d="M0 5 52 -9 44 0 98 -7 40 13 49 3Z"/><path class="bolt middle" transform="translate(400 0) scale(-1 1) translate(262 220)" d="M0 5 52 -9 44 0 98 -7 40 13 49 3Z"/>
+  <path class="bolt lower" transform="translate(254 294) rotate(24)" d="M0 5 52 -9 44 0 98 -7 40 13 49 3Z"/><path class="bolt lower" transform="translate(400 0) scale(-1 1) translate(254 294) rotate(24)" d="M0 5 52 -9 44 0 98 -7 40 13 49 3Z"/>
+</svg>
