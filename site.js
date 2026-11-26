@@ -166,8 +166,10 @@ function renderLiveMenuItem(item, { isBroadcastBeer = false } = {}) {
 
 function renderLiveTapMenu(data) {
   const items = data.items || {};
-  const activeSections = (data.digitalMenu?.pages || [])
-    .flatMap((page) => page.sections || [])
+  const feedSections = (data.digitalMenu?.pages || []).flatMap((page) => page.sections || []);
+  // Sections the taproom feed knows about, including ones with nothing in stock.
+  const feedSectionNames = new Set(feedSections.map(({ section }) => usefulMenuText(section?.name).toLowerCase()));
+  const activeSections = feedSections
     .map(({ section, menuItems }) => ({
       name: usefulMenuText(section?.name),
       items: (menuItems || [])
@@ -193,7 +195,11 @@ function renderLiveTapMenu(data) {
 
   document.querySelectorAll('[data-live-section]').forEach((sectionElement) => {
     const liveSection = activeSections.find((section) => section.name.toLowerCase() === sectionElement.dataset.liveSection.toLowerCase());
-    sectionElement.hidden = !liveSection;
+    // The feed carries no food or non-beer section, so a section it has never
+    // heard of keeps the list written into the page. A section it does carry
+    // is hidden when everything in it is out.
+    const feedCarriesSection = feedSectionNames.has(sectionElement.dataset.liveSection.toLowerCase());
+    sectionElement.hidden = feedCarriesSection && !liveSection;
     if (!liveSection) return;
 
     sectionElement.querySelector('h3').textContent = liveSection.name;
