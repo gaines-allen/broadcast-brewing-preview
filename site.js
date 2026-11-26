@@ -97,22 +97,34 @@ function usefulMenuText(value) {
 
 function menuItemDetails(item) {
   const details = item.displayDetails || {};
-  let style = usefulMenuText(details.shortDescription);
-  let maker = usefulMenuText(details.description);
+  const tidy = (text) => text.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').trim();
+  let style = tidy(usefulMenuText(details.shortDescription));
+  let maker = tidy(usefulMenuText(details.description));
+  let makerFromStyle = '';
 
-  if (maker === style) maker = '';
-
-  if (!maker && style.includes('|')) {
+  // The taproom types the short line as "Style | Maker" or "Style, Maker, ST".
+  if (style.includes('|')) {
     const [first, ...rest] = style.split('|');
     style = first.trim();
-    maker = rest.join('|').trim();
-  } else if (!maker && /,.*(?:\b[A-Z]{2}\b|brewing|beer|cider|mortalis|drekker|mikerphone|xül|fonta flora)/i.test(style)) {
+    makerFromStyle = rest.join('|').trim();
+  } else if (/^[^,]+,\s*[A-Z]{2}$/.test(style)) {
+    // Only a place, such as "Warwick, NY": there is no style to show.
+    makerFromStyle = style;
+    style = '';
+  } else if (/,.*\b[A-Z]{2}\b/.test(style) || /,.*(?:brewing|beer|cider|mortalis|drekker|mikerphone|xül|fonta flora)/i.test(style)) {
     const [first, ...rest] = style.split(',');
     style = first.trim();
-    maker = rest.join(',').trim();
+    makerFromStyle = rest.join(',').trim();
   }
 
-  return { style, maker };
+  // A long description that repeats the style ("West Coast IPA from Finback
+  // Brewery in Queens, NY.") is trimmed down to the maker.
+  if (style && maker.toLowerCase().startsWith(style.toLowerCase())) {
+    maker = maker.slice(style.length).replace(/^[\s,|-]+/, '').replace(/^from\s+/i, '').replace(/\.$/, '').trim();
+  }
+  if (maker === style) maker = '';
+
+  return { style, maker: maker || makerFromStyle };
 }
 
 function renderLiveMenuItem(item, { isBroadcastBeer = false } = {}) {
@@ -150,7 +162,7 @@ function renderLiveMenuItem(item, { isBroadcastBeer = false } = {}) {
   if (abvValue) {
     const abv = document.createElement('span');
     abv.className = 'tap-abv';
-    abv.textContent = `${String(abvValue).replace('%', '')}% ABV`;
+    abv.textContent = `${String(abvValue).replace('%', '').replace(/\.0+$/, '')}% ABV`;
     row.append(abv);
   }
 
